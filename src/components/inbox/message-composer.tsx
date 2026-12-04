@@ -1135,19 +1135,19 @@ export function MessageComposer({
       </Sheet>
 
       {/* Interactive-message builder dialog. */}
-      <Dialog open={interactiveOpen} onOpenChange={setInteractiveOpen}>
-        <DialogContent className="sm:max-w-2xl">
+      <Dialog open={interactiveOpen} onOpenChange={setInteractiveOpen} closeOnlyByButton>
+        <DialogContent className="flex max-h-[calc(100dvh-2rem)] flex-col overflow-hidden sm:max-w-2xl">
           <DialogHeader>
             <DialogTitle>{t("interactiveMessage")}</DialogTitle>
           </DialogHeader>
-          <div className="max-h-[70vh] overflow-y-auto">
+          <div className="-mx-4 min-h-0 flex-1 overflow-y-auto overscroll-contain px-4">
             <InteractiveBuilder
               value={interactivePayload}
               onChange={setInteractivePayload}
               allowImageHeader
             />
           </div>
-          <DialogFooter>
+          <DialogFooter className="shrink-0">
             <Button
               variant="outline"
               disabled={savingQuickReply}

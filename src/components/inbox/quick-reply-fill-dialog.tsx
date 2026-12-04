@@ -47,20 +47,21 @@ export function QuickReplyFillDialog({
     Object.fromEntries(numbers.map((n) => [n, (values[n] ?? "").trim()])) as Record<number, string>;
 
   return (
-    <Dialog open onOpenChange={(open) => !open && onCancel()}>
-      <DialogContent className="sm:max-w-lg">
+    <Dialog open onOpenChange={(open) => !open && onCancel()} closeOnlyByButton>
+      <DialogContent className="flex max-h-[calc(100dvh-2rem)] flex-col overflow-hidden sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>
           <DialogDescription>{t("fillVariablesDesc")}</DialogDescription>
         </DialogHeader>
 
         <form
-          className="space-y-3"
+          className="flex min-h-0 flex-1 flex-col"
           onSubmit={(e) => {
             e.preventDefault();
             if (complete) onConfirm(trimmed());
           }}
         >
+          <div className="-mx-4 min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 pb-4">
           {numbers.map((n, i) => (
             <label key={n} className="block space-y-1">
               <span className="text-xs font-medium text-muted-foreground">{`{{${n}}}`}</span>
@@ -77,8 +78,9 @@ export function QuickReplyFillDialog({
             <p className="mb-1 text-[11px] text-muted-foreground">{t("fillVariablesPreview")}</p>
             <p className="whitespace-pre-wrap break-words text-sm text-foreground">{preview(values)}</p>
           </div>
+          </div>
 
-          <DialogFooter className="gap-2">
+          <DialogFooter className="shrink-0 gap-2">
             <Button type="button" variant="outline" onClick={onCancel}>
               {t("fillVariablesCancel")}
             </Button>

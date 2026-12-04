@@ -70,13 +70,13 @@ export function QuickReplyPicker({
     : items;
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+    <Dialog open={open} onOpenChange={onOpenChange} closeOnlyByButton>
+      <DialogContent className="flex max-h-[calc(100dvh-2rem)] flex-col overflow-hidden sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{t("quickReplies")}</DialogTitle>
         </DialogHeader>
         {items.length > 0 && (
-          <div className="relative">
+          <div className="relative shrink-0">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               // Phones: don't open the keyboard over the list straight away.
@@ -88,7 +88,7 @@ export function QuickReplyPicker({
             />
           </div>
         )}
-        <div className="max-h-[60vh] overflow-y-auto">
+        <div className="-mx-4 min-h-0 flex-1 overflow-y-auto overscroll-contain px-4">
           {loading ? (
             <div className="flex justify-center py-8">
               <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />

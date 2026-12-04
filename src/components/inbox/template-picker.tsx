@@ -221,8 +221,8 @@ export function TemplatePicker({
     );
 
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="border-border bg-popover sm:max-w-lg">
+    <Dialog open={open} onOpenChange={handleOpenChange} closeOnlyByButton>
+      <DialogContent className="flex max-h-[calc(100dvh-2rem)] flex-col overflow-hidden border-border bg-popover sm:max-w-lg">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-popover-foreground">
             <LayoutTemplate className="h-4 w-4 text-primary" />
@@ -236,7 +236,7 @@ export function TemplatePicker({
         </DialogHeader>
 
         {!selected ? (
-          <div className="max-h-[60vh] space-y-2 overflow-y-auto">
+          <div className="-mx-4 min-h-0 flex-1 space-y-2 overflow-y-auto overscroll-contain px-4">
             {loading ? (
               <div className="flex items-center justify-center py-8">
                 <Loader2 className="h-5 w-5 animate-spin text-primary" />
@@ -282,10 +282,10 @@ export function TemplatePicker({
             )}
           </div>
         ) : (
-          <div className="space-y-3">
-            <div className="rounded-md border border-border bg-background/50 p-3">
+          <div className="-mx-4 min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-4 pb-1">
+            <div className="max-h-[40dvh] overflow-y-auto rounded-md border border-border bg-background/50 p-3">
               <p className="mb-1 text-xs text-muted-foreground">{t("preview")}</p>
-              <p className="whitespace-pre-wrap text-sm text-popover-foreground">
+              <p className="whitespace-pre-wrap break-words text-sm text-popover-foreground">
                 {renderBodyPreview(selected.body_text, params)}
               </p>
               {selected.footer_text && (
@@ -371,7 +371,7 @@ export function TemplatePicker({
           </div>
         )}
 
-        <DialogFooter className="gap-2">
+        <DialogFooter className="shrink-0 gap-2">
           {selected ? (
             <>
               <Button
