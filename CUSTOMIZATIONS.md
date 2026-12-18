@@ -1190,6 +1190,16 @@ deployment recreates these in the UI.
     `/free-online-invitation` and `/legal/free-invitation-terms` all return **404** (written but
     uncommitted in the GooTo repo) and `/live-streaming-services` does not exist in that repo at
     all — so no reply may link to them yet.
+  - **GooTo entry points reworked for free invitations (2026-12-19).** Most GooTo enquiries turn
+    out to be about the free invitation, which the 2026-12-18 build missed entirely — it was
+    written from the repo as it stood, when GooTo was documented as an agency live-streaming
+    platform and free invitations did not exist. Three automations changed, GooTo only:
+    **Welcome** now leads with the free page and its first button is **Free invitation** (it was
+    "It's my event"); **My own event** no longer says "the next step is a streaming agency" — it
+    offers the free invitation and then asks for city, date and hours if they also want streaming;
+    **More info** gains a **Free invitation** row at the top, taking that list to the 10-row
+    maximum. Every path still resolves to exactly one automation, verified at 122 messages × 4
+    tag states.
   - **AI reply assistant — drafted, not configured.** `ai_configs` is still empty. The system
     prompt for the free-invitation flow is in
     [docs/ai-assistant-prompt.md](docs/ai-assistant-prompt.md), with the preconditions: a BYO API

@@ -3,7 +3,7 @@
   "automations": [
     {
       "name": "GooTo · Welcome",
-      "description": "Entry point for live-streaming enquiries. Splits agency from family.",
+      "description": "Entry point for GooTo enquiries. Free invitation first, then agency.",
       "trigger": {
         "match_type": "word",
         "priority": "normal",
@@ -28,10 +28,10 @@
       "silence_if": ["cctv", "smartnest", "security camera", "what is gooto", "live stream sessions", "more gooto info"],
       "add_tags": ["New GooTo"],
       "send": {
-        "body": "Welcome to GooTo.live! 🎥\n\nOne short link for the whole event — a themed digital invitation, countdown, photo slideshow, venue directions, and every live session on the same page. Guests open it in any phone browser, with no app and no sign-up.\n\nhttps://gooto.live\n\nFirst, so we point you the right way — which are you?",
+        "body": "Welcome to GooTo.live! 🎥\n\nOne short link for your whole event — a themed invitation page with your photos, the date with a countdown, venue directions, and call and WhatsApp buttons. Guests open it in any phone browser, with no app and no sign-up.\n\nThe invitation page is free. Live streaming can be added on top.\n\nhttps://gooto.live\n\nWhich one sounds like you?",
         "buttons": [
+          { "id": "gooto_invite", "title": "Free invitation" },
           { "id": "gooto_agency", "title": "I'm an agency" },
-          { "id": "gooto_family", "title": "It's my event" },
           { "id": "gooto_more", "title": "More GooTo info" }
         ]
       }
@@ -57,7 +57,7 @@
 
     {
       "name": "GooTo · My own event",
-      "description": "A family planning their own event. Captured as a lead and referred to an agency.",
+      "description": "A family planning their own event. Free invitation first, live streaming on request.",
       "trigger": {
         "match_type": "exact",
         "priority": "normal",
@@ -65,7 +65,7 @@
       },
       "add_tags": ["GooTo Family", "New GooTo"],
       "send": {
-        "body": "Happy to help! 🎥\n\nGooTo.live is the platform that streaming agencies use. The agency brings the cameras, operators and internet to your venue; GooTo.live provides the page your guests open — invitation, countdown, photos, directions and the live sessions, all on one link.\n\nSo the next step is a streaming agency for the day itself. Tell us your city and the event date, and our team will connect you with one that covers your area.\n\nYou can see how the page looks at https://gooto.live",
+        "body": "Happy to help! 🎥\n\nWe make you a free invitation page for your event — your photos, the date with a live countdown, venue directions, and call and WhatsApp buttons, all on one short link you share on WhatsApp.\n\nFree includes up to 5 photos, 1 video and up to 3 custom buttons. The page is never listed on Google and is removed 30 days after the event.\n\nIf you would also like the event streamed live for guests who cannot travel, our team can arrange that. Tell us your city, the event date and roughly how many hours, and we will share the details.\n\nBrowse the themes: https://gooto.live/templates",
         "buttons": [
           { "id": "gooto_callback", "title": "Arrange a Call Back" },
           { "id": "gooto_more", "title": "More GooTo info" }
@@ -88,6 +88,7 @@
           {
             "title": "GooTo.live",
             "rows": [
+              { "id": "gooto_row_invite", "title": "Free invitation", "description": "A free invitation page for your event, on one link" },
               { "id": "g_what", "title": "What is GooTo.live", "description": "What the platform does, and who it is for" },
               { "id": "g_start", "title": "How do I get started", "description": "Setting up an agency account" },
               { "id": "g_pricing", "title": "Plans and pricing", "description": "How GooTo.live is priced" },
