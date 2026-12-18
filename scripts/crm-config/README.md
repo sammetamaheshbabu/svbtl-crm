@@ -39,6 +39,17 @@ It flags two things: a **COLLISION** (two automations both reply) and a
 when either is found, so it can gate an apply.
 
 ```powershell
+node scripts/crm-config/watch-logs.mjs
+node scripts/crm-config/watch-logs.mjs 40
+```
+
+Shows the most recent automation runs, newest last: which automation fired,
+how many steps ran, whether it actually replied or stood aside, and the Meta
+error if a send failed. Read-only. Use it straight after a live test from a
+handset — a run that shows `silent` is usually a silence condition doing its
+job, not a fault.
+
+```powershell
 node scripts/crm-config/apply-tags.mjs
 node scripts/crm-config/apply-tags.mjs --confirm
 ```
