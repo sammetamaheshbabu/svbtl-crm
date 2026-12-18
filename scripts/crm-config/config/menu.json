@@ -1,0 +1,107 @@
+{
+  "_comment": "The new first message. Replaces the three buttons (EduSMS / Studio / Other) with one WhatsApp list of ten rows named by product and service. Still priority 'lowest', so any real enquiry keyword silences it. A contact with any tag gets 'Welcome back' and the same list, so a returning customer can self-serve instead of waiting for an agent. APPLY THIS LAST — every row must already have a branch behind it. Row titles are the keywords the branch automations match, so changing a title here means changing that automation's first keyword too.",
+  "automations": [
+    {
+      "name": "Categorise 1",
+      "description": "Greeting. Sends the main menu to new contacts, welcome-back + menu to returning ones.",
+      "trigger": {
+        "match_type": "word",
+        "priority": "lowest",
+        "keywords": [
+          "hi",
+          "hii",
+          "hiii",
+          "hai",
+          "hey",
+          "helo",
+          "hlo",
+          "hello",
+          "namaste",
+          "namaskaram",
+          "vanakkam",
+          "good morning",
+          "good afternoon",
+          "good evening",
+          "menu",
+          "options"
+        ]
+      },
+      "branch_on_any_tag": {
+        "yes": {
+          "send": {
+            "body": "Welcome back! 😊\n\nOur team will reply to you shortly. If you need something else in the meantime, tap View options below.",
+            "button_label": "View options",
+            "sections": [
+              {
+                "title": "Services",
+                "rows": [
+                  { "id": "svc_studio", "title": "Studio Photography", "description": "Weddings, events, products, portraits" },
+                  { "id": "svc_smartnest", "title": "SmartNest CCTV", "description": "Installation, AMC, repair and remote viewing" },
+                  { "id": "svc_marketing", "title": "Digital Marketing", "description": "Ads, social media, SEO, WhatsApp & RCS" },
+                  { "id": "svc_appweb", "title": "App & Web Development", "description": "Websites, mobile apps, custom software" }
+                ]
+              },
+              {
+                "title": "Products",
+                "rows": [
+                  { "id": "prd_edusms", "title": "EduSMS.ai", "description": "AI-powered school ERP" },
+                  { "id": "prd_gooto", "title": "GooTo.live", "description": "Event pages with live streaming" },
+                  { "id": "prd_qebill", "title": "QE Bill", "description": "Free GST billing and quotations" },
+                  { "id": "prd_mypghub", "title": "My Pg Hub", "description": "PG and hostel management" },
+                  { "id": "prd_rollcast", "title": "RollCast", "description": "Thermal receipt printing from any app" }
+                ]
+              },
+              {
+                "title": "Anything else",
+                "rows": [
+                  { "id": "oth_more", "title": "Something else", "description": "Tell us and we will point you the right way" }
+                ]
+              }
+            ]
+          }
+        },
+        "no": {
+          "send": {
+            "body": "Welcome to SVB Tech Labs! 👋\n\nWe build software products, and we run photography, CCTV and digital marketing services for businesses in Visakhapatnam and across India.\n\nTap View options and pick what you need — or just type your question and our team will reply.\n\nhttps://www.svbtechlabs.com",
+            "button_label": "View options",
+            "sections": [
+              {
+                "title": "Services",
+                "rows": [
+                  { "id": "svc_studio", "title": "Studio Photography", "description": "Weddings, events, products, portraits" },
+                  { "id": "svc_smartnest", "title": "SmartNest CCTV", "description": "Installation, AMC, repair and remote viewing" },
+                  { "id": "svc_marketing", "title": "Digital Marketing", "description": "Ads, social media, SEO, WhatsApp & RCS" },
+                  { "id": "svc_appweb", "title": "App & Web Development", "description": "Websites, mobile apps, custom software" }
+                ]
+              },
+              {
+                "title": "Products",
+                "rows": [
+                  { "id": "prd_edusms", "title": "EduSMS.ai", "description": "AI-powered school ERP" },
+                  { "id": "prd_gooto", "title": "GooTo.live", "description": "Event pages with live streaming" },
+                  { "id": "prd_qebill", "title": "QE Bill", "description": "Free GST billing and quotations" },
+                  { "id": "prd_mypghub", "title": "My Pg Hub", "description": "PG and hostel management" },
+                  { "id": "prd_rollcast", "title": "RollCast", "description": "Thermal receipt printing from any app" }
+                ]
+              },
+              {
+                "title": "Anything else",
+                "rows": [
+                  { "id": "oth_more", "title": "Something else", "description": "Tell us and we will point you the right way" }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+
+    {
+      "name": "Categorise 2",
+      "description": "Retired 2026-12-18 — the new menu has no 'Other' button. Steps kept for reference.",
+      "trigger": { "match_type": "exact", "keywords": ["Other"] },
+      "is_active": false,
+      "keep_steps": true
+    }
+  ]
+}

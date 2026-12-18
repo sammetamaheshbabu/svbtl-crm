@@ -1,0 +1,244 @@
+{
+  "_comment": "GooTo.live branch. Wording follows D:/projects/GooTo/src/content/site/faqs.ts. No prices are quoted and no GooTo email or phone is given out — every reply routes to Arrange a Call Back. Links point at gooto.live only; the svbtechlabs.com/products/gooto-live page is not deployed yet. Welcome sits at normal priority so it competes evenly with Studio's wedding keywords; Studio is silenced on streaming words in config/edits.json.",
+  "automations": [
+    {
+      "name": "GooTo · Welcome",
+      "description": "Entry point for live-streaming enquiries. Splits agency from family.",
+      "trigger": {
+        "match_type": "word",
+        "priority": "normal",
+        "keywords": [
+          "gooto",
+          "gooto.live",
+          "gooto live",
+          "goto live",
+          "live stream",
+          "livestream",
+          "live streaming",
+          "event streaming",
+          "stream my wedding",
+          "wedding live stream",
+          "wedding streaming",
+          "stream the event",
+          "online streaming",
+          "streaming agency",
+          "webcast"
+        ]
+      },
+      "silence_if": ["cctv", "smartnest", "security camera", "what is gooto", "live stream sessions", "more gooto info"],
+      "add_tags": ["New GooTo"],
+      "send": {
+        "body": "Welcome to GooTo.live! 🎥\n\nOne short link for the whole event — a themed digital invitation, countdown, photo slideshow, venue directions, and every live session on the same page. Guests open it in any phone browser, with no app and no sign-up.\n\nhttps://gooto.live\n\nFirst, so we point you the right way — which are you?",
+        "buttons": [
+          { "id": "gooto_agency", "title": "I'm an agency" },
+          { "id": "gooto_family", "title": "It's my event" },
+          { "id": "gooto_more", "title": "More GooTo info" }
+        ]
+      }
+    },
+
+    {
+      "name": "GooTo · Agency",
+      "description": "A streaming agency — the paying customer.",
+      "trigger": {
+        "match_type": "exact",
+        "priority": "normal",
+        "keywords": ["I'm an agency", "I’m an agency", "im an agency"]
+      },
+      "add_tags": ["GooTo Agency", "New GooTo"],
+      "send": {
+        "body": "Great — GooTo.live is built for streaming agencies. 🎬\n\n• 52 ready themes for weddings, ceremonies and corporate events\n• Several titled sessions on one link — Haldi, Muhurtham, Reception\n• Stream from YouTube, Facebook, Vimeo, an HLS URL, or your own RTMP/RTMPS server\n• A gooto.live/name short link with a WhatsApp preview card, and a QR code for printed cards\n• Free one-to-one OBS, vMix and Streamlabs training, and 24/7 support\n\nAgency accounts are created by our team — there is no public sign-up — and plans are based on the events you cover.\n\nOur team will contact you shortly.",
+        "buttons": [
+          { "id": "gooto_callback", "title": "Arrange a Call Back" },
+          { "id": "gooto_more", "title": "More GooTo info" }
+        ]
+      }
+    },
+
+    {
+      "name": "GooTo · My own event",
+      "description": "A family planning their own event. Captured as a lead and referred to an agency.",
+      "trigger": {
+        "match_type": "exact",
+        "priority": "normal",
+        "keywords": ["It's my event", "It’s my event", "its my event"]
+      },
+      "add_tags": ["GooTo Family", "New GooTo"],
+      "send": {
+        "body": "Happy to help! 🎥\n\nGooTo.live is the platform that streaming agencies use. The agency brings the cameras, operators and internet to your venue; GooTo.live provides the page your guests open — invitation, countdown, photos, directions and the live sessions, all on one link.\n\nSo the next step is a streaming agency for the day itself. Tell us your city and the event date, and our team will connect you with one that covers your area.\n\nYou can see how the page looks at https://gooto.live",
+        "buttons": [
+          { "id": "gooto_callback", "title": "Arrange a Call Back" },
+          { "id": "gooto_more", "title": "More GooTo info" }
+        ]
+      }
+    },
+
+    {
+      "name": "GooTo · More info",
+      "description": "The GooTo topic list.",
+      "trigger": {
+        "match_type": "exact",
+        "priority": "normal",
+        "keywords": ["More GooTo info"]
+      },
+      "send": {
+        "body": "GooTo.live — pick a question below, or just type your own. 🎥\n\nOur team will reply either way.",
+        "button_label": "Choose a topic",
+        "sections": [
+          {
+            "title": "GooTo.live",
+            "rows": [
+              { "id": "g_what", "title": "What is GooTo.live", "description": "What the platform does, and who it is for" },
+              { "id": "g_start", "title": "How do I get started", "description": "Setting up an agency account" },
+              { "id": "g_pricing", "title": "Plans and pricing", "description": "How GooTo.live is priced" },
+              { "id": "g_page", "title": "Event page and themes", "description": "What a guest sees on the page" },
+              { "id": "g_sessions", "title": "Live stream sessions", "description": "Haldi, Muhurtham and Reception on one link" },
+              { "id": "g_software", "title": "Streaming software", "description": "OBS, vMix, Streamlabs and free training" },
+              { "id": "g_guests", "title": "How guests watch", "description": "No app, no sign-up, any phone browser" },
+              { "id": "g_private", "title": "Private events", "description": "Unlisted pages and access codes" },
+              { "id": "g_call", "title": "Arrange a Call Back", "description": "Our team will call you" }
+            ]
+          }
+        ]
+      }
+    },
+
+    {
+      "name": "GooTo · What is GooTo.live",
+      "trigger": {
+        "match_type": "word",
+        "priority": "normal",
+        "keywords": ["what is gooto.live", "what is gooto", "who is gooto for", "what does gooto do"]
+      },
+      "add_tags": ["New GooTo"],
+      "send": {
+        "body": "GooTo.live puts an entire event on one short link. 🎥\n\nBefore the day the link is a themed digital invitation — names, message, banner photo, countdown, photo slideshow, venue with a directions button, and call and WhatsApp buttons. On the day, the live sessions play on that same link.\n\nIt is a platform for streaming agencies rather than a streaming service: the agency brings the cameras, operators and internet, and GooTo.live provides the page guests open.\n\nhttps://gooto.live",
+        "buttons": [
+          { "id": "gooto_callback", "title": "Arrange a Call Back" },
+          { "id": "gooto_more", "title": "More GooTo info" }
+        ]
+      }
+    },
+
+    {
+      "name": "GooTo · Getting started",
+      "trigger": {
+        "match_type": "word",
+        "priority": "normal",
+        "keywords": ["how do i get started", "how to get started", "gooto sign up", "gooto signup", "gooto account", "can i sign up"]
+      },
+      "silence_if": ["cctv", "photo", "marketing", "invoice", "billing", "pg ", "hostel"],
+      "add_tags": ["New GooTo"],
+      "send": {
+        "body": "Getting started is quick. 🎬\n\nMessage us here and our team sets up your agency account and your first login, then shares a one-time setup link you open to set your own password. There is no public sign-up — every agency account is created by the GooTo team, which keeps the platform to real streaming agencies.\n\nAfter that you create events from the ready themes and share each one as a single link. Free one-to-one training is included, on OBS, vMix or Streamlabs.\n\nTap Arrange a Call Back and our team will call you.",
+        "buttons": [
+          { "id": "gooto_callback", "title": "Arrange a Call Back" },
+          { "id": "gooto_more", "title": "More GooTo info" }
+        ]
+      }
+    },
+
+    {
+      "name": "GooTo · Plans and pricing",
+      "trigger": {
+        "match_type": "word",
+        "priority": "normal",
+        "keywords": ["plans and pricing", "gooto price", "gooto pricing", "gooto cost", "gooto plans", "streaming plan", "how much is gooto"]
+      },
+      "silence_if": ["cctv"],
+      "add_tags": ["New GooTo"],
+      "send": {
+        "body": "Plans are for streaming agencies, and we share the details directly — they depend on the events you cover. 🎥\n\nTraining and 24/7 support are free for every agency on the platform.\n\nTap Arrange a Call Back and our team will talk you through the plan that fits your volume.",
+        "buttons": [
+          { "id": "gooto_callback", "title": "Arrange a Call Back" },
+          { "id": "gooto_more", "title": "More GooTo info" }
+        ]
+      }
+    },
+
+    {
+      "name": "GooTo · Event page and themes",
+      "trigger": {
+        "match_type": "word",
+        "priority": "normal",
+        "keywords": ["event page and themes", "event page", "gooto themes", "which themes", "digital invitation"]
+      },
+      "add_tags": ["New GooTo"],
+      "send": {
+        "body": "Every event lives at gooto.live/name — for example gooto.live/priya-arjun — and that link stays the same from the first invitation to the live stream. 🎨\n\nThe page can carry a themed banner with the names, the invitation message, a countdown, a photo slideshow, venue details with a directions button, call and WhatsApp buttons, Add to calendar, and the live sessions. Each section can be switched on or off for an event.\n\n52 ready themes cover weddings, ceremonies and corporate events. Edit the event any time and the change shows on the same link — there is nothing to resend.",
+        "buttons": [
+          { "id": "gooto_callback", "title": "Arrange a Call Back" },
+          { "id": "gooto_more", "title": "More GooTo info" }
+        ]
+      }
+    },
+
+    {
+      "name": "GooTo · Live stream sessions",
+      "trigger": {
+        "match_type": "word",
+        "priority": "normal",
+        "keywords": ["live stream sessions", "several sessions", "multiple sessions", "how many sessions"]
+      },
+      "add_tags": ["New GooTo"],
+      "send": {
+        "body": "One event can have several titled sessions on the same link — Haldi, Muhurtham and Reception, or the items of a corporate agenda. 🎬\n\nGuests see them as an ordered list, and only one session is live at a time. The agency starts each session from the dashboard when the ceremony actually begins; a countdown reaching zero never starts a stream by itself.\n\nEach session can play from YouTube Live, Facebook Live, Vimeo, a direct HLS URL, or your own RTMP/RTMPS server — and different sessions can use different sources.",
+        "buttons": [
+          { "id": "gooto_callback", "title": "Arrange a Call Back" },
+          { "id": "gooto_more", "title": "More GooTo info" }
+        ]
+      }
+    },
+
+    {
+      "name": "GooTo · Streaming software",
+      "trigger": {
+        "match_type": "word",
+        "priority": "normal",
+        "keywords": ["streaming software", "obs", "obs studio", "vmix", "streamlabs", "rtmp", "rtmps", "hls"]
+      },
+      "add_tags": ["New GooTo"],
+      "send": {
+        "body": "Any software that streams to your chosen platform or server works — OBS Studio, vMix or Streamlabs. 🎛️\n\nGooTo.live plays the stream on the event page; it does not replace your production software. Every agency gets free one-to-one training on all three.\n\nPlan for a stable upload of at least about twice your stream's bitrate, tested at the exact spot and time of the event, with a backup connection ready. Please also record locally — GooTo.live does not keep a replay library, so recordings stay on the platform or server you streamed to.",
+        "buttons": [
+          { "id": "gooto_callback", "title": "Arrange a Call Back" },
+          { "id": "gooto_more", "title": "More GooTo info" }
+        ]
+      }
+    },
+
+    {
+      "name": "GooTo · How guests watch",
+      "trigger": {
+        "match_type": "word",
+        "priority": "normal",
+        "keywords": ["how guests watch", "do guests need an app", "need an app to watch", "watch on tv", "smart tv", "add to calendar"]
+      },
+      "add_tags": ["New GooTo"],
+      "send": {
+        "body": "Guests just open the link. 📱\n\nNo app, no account, no sign-up — it opens in any modern phone or computer browser, straight from WhatsApp, SMS, email or a QR code scan. That matters for elders, and for relatives abroad.\n\nThe page shows the time in the venue's own zone, such as IST, next to each guest's local time, and Add to calendar puts it in Apple, Outlook or Google Calendar at the right local time.\n\nGuests can also open the link on a computer connected to a TV, or cast it from their phone.",
+        "buttons": [
+          { "id": "gooto_callback", "title": "Arrange a Call Back" },
+          { "id": "gooto_more", "title": "More GooTo info" }
+        ]
+      }
+    },
+
+    {
+      "name": "GooTo · Private events",
+      "trigger": {
+        "match_type": "word",
+        "priority": "normal",
+        "keywords": ["private events", "private event", "access code", "protected event", "unlisted", "is the page private"]
+      },
+      "add_tags": ["New GooTo"],
+      "send": {
+        "body": "Events can be public, unlisted or protected. 🔒\n\nAn unlisted page asks search engines not to index it and is never listed on GooTo.live, though anyone with the link can open it. A protected event asks guests for a shared access code, and changing that code signs every guest out at once.\n\nEvent pages never expose stream keys or ingest addresses. One thing to know: a YouTube, Facebook or Vimeo broadcast also follows that platform's own privacy settings, so use unlisted broadcasts or your own HLS server if you need more control.",
+        "buttons": [
+          { "id": "gooto_callback", "title": "Arrange a Call Back" },
+          { "id": "gooto_more", "title": "More GooTo info" }
+        ]
+      }
+    }
+  ]
+}

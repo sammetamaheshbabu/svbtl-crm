@@ -49,3 +49,9 @@ atlas-credentials.env
 
 # supabase cli temp
 supabase/.temp/
+
+# CRM config backups — dumps of the live automations/tags/quick replies.
+# The tooling in scripts/crm-config is committed; the dumps it writes are not.
+backups/*.json
+# simulator output
+scripts/crm-config/out/
