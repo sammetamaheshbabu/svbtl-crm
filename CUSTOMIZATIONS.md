@@ -1174,6 +1174,32 @@ deployment recreates these in the UI.
       keywords and a real answer. AioT points at SmartNest, which is where AIoT enquiries actually
       land. "More Options" is no longer a dead end: it names Pocket CRM, Luvvone, studio websites
       and machine health monitoring, and offers a call back.
+  - **"GooTo · Free invitation"** (Low, added 2026-12-19, `config/gooto-invitation.json`).
+    GooTo.live now offers end customers a **free online invitation page** — up to 5 photos, 1
+    video, 3 custom buttons, no live streaming, removed 30 days after the event. This automation
+    answers free invitation / online invitation / invitation card / invite page and tags **New
+    GooTo** + **GooTo Family**.
+    Deliberately **additive**: it creates nothing else, edits no existing automation, adds no tag,
+    and reuses the existing Arrange a Call Back / More GooTo info buttons. It sits at **Low** so
+    that any existing automation matching the same message wins outright — which is what keeps
+    "online invitation for my wedding" on Studio · Wedding Photography, as it was before. The
+    keywords exclude "wedding invitation" and "digital invitation" for the same reason: both are
+    already owned (Studio · Wedding Photography, GooTo · Event page and themes), and taking them
+    would have meant silencing an existing automation.
+    It links only to `gooto.live` and `gooto.live/templates`. On 2026-12-19 `gooto.live/pricing`,
+    `/free-online-invitation` and `/legal/free-invitation-terms` all return **404** (written but
+    uncommitted in the GooTo repo) and `/live-streaming-services` does not exist in that repo at
+    all — so no reply may link to them yet.
+  - **AI reply assistant — drafted, not configured.** `ai_configs` is still empty. The system
+    prompt for the free-invitation flow is in
+    [docs/ai-assistant-prompt.md](docs/ai-assistant-prompt.md), with the preconditions: a BYO API
+    key entered through the settings screen (the column is `NOT NULL` and encrypted), the GooTo
+    pages deployed, and `auto_reply_max_per_conversation` raised from its default of 3 — that flow
+    collects fourteen details and would otherwise go quiet part-way through.
+  - **Known contradiction (open):** GooTo's own team now offers live streaming in 20 named AP and
+    Telangana cities, but the GooTo automations and the live `gooto.live/faq` still say GooTo.live
+    is not a streaming agency and that families should book one themselves. Left standing by
+    decision on 2026-12-19; the FAQ page needs the same fix.
   - **Not covered yet:** "Tag added" → "Assign conversation" routing for studio leads; a Pocket
     CRM reply of its own (it is named in "More Options" but has no branch); Telugu versions of the
     GooTo and QE Bill replies; and automations for Luvvone, Grupdo and Machine Health Monitor.

@@ -1,0 +1,42 @@
+{
+  "_comment": "ADDITIVE ONLY — one new automation for GooTo's free online invitation. It creates nothing else and edits no existing automation: no silence words are added to anything already live, and it reuses the existing tags New GooTo and GooTo Family and the existing buttons Arrange a Call Back / More GooTo info. Keywords were chosen so that nothing already in the estate matches them, which is why 'wedding invitation' and 'digital invitation' are absent — those belong to Studio · Wedding Photography and GooTo · Event page and themes respectively, and taking them would have meant silencing an existing automation. Priority is 'low' on purpose: when an existing automation matches the same message it wins outright, so this can never create a double reply or change what any current keyword does. 'online invitation for my wedding' therefore still reaches Studio, exactly as it does today. Links are limited to gooto.live and gooto.live/templates, the only two pages that return 200 today. NOT APPLIED: the free-invitation feature is ~228 uncommitted files in D:\\projects\\GooTo, so the team cannot create these invitations in production yet.",
+  "automations": [
+    {
+      "name": "GooTo · Free invitation",
+      "description": "Free online invitation page requests. Additive, 2026-12-19.",
+      "trigger": {
+        "match_type": "word",
+        "priority": "low",
+        "keywords": [
+          "free invitation",
+          "free invite",
+          "free online invitation",
+          "online invitation",
+          "invitation page",
+          "e-invitation",
+          "einvite",
+          "invitation link",
+          "invite card",
+          "invitation card"
+        ]
+      },
+      "add_tags": [
+        "New GooTo",
+        "GooTo Family"
+      ],
+      "send": {
+        "body": "A free online invitation from GooTo.live 🎉\n\nWe make you an invitation page for your event: your names and message, the date with a live countdown, your photos, the venue with a Get directions button, and call and WhatsApp buttons. It is one short link you share on WhatsApp — guests open it in any phone browser, with no app to install.\n\nFree includes up to 5 photos, 1 video and up to 3 custom buttons. The page opens for anyone with the link, is never listed on Google, and is removed automatically 30 days after the event.\n\nBrowse the themes: https://gooto.live/templates\n\nTell us your occasion and the event date to start, and our team will take it from there.",
+        "buttons": [
+          {
+            "id": "gooto_callback",
+            "title": "Arrange a Call Back"
+          },
+          {
+            "id": "gooto_more",
+            "title": "More GooTo info"
+          }
+        ]
+      }
+    }
+  ]
+}
