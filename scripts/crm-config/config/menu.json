@@ -45,7 +45,7 @@
                 "title": "Products",
                 "rows": [
                   { "id": "prd_edusms", "title": "EduSMS.ai", "description": "AI-powered school ERP" },
-                  { "id": "prd_gooto", "title": "GooTo.live", "description": "Event pages with live streaming" },
+                  { "id": "prd_gooto", "title": "GooTo.live", "description": "Free invitation pages, plus live streaming" },
                   { "id": "prd_qebill", "title": "QE Bill", "description": "Free GST billing and quotations" },
                   { "id": "prd_mypghub", "title": "My Pg Hub", "description": "PG and hostel management" },
                   { "id": "prd_rollcast", "title": "RollCast", "description": "Thermal receipt printing from any app" }
@@ -78,7 +78,7 @@
                 "title": "Products",
                 "rows": [
                   { "id": "prd_edusms", "title": "EduSMS.ai", "description": "AI-powered school ERP" },
-                  { "id": "prd_gooto", "title": "GooTo.live", "description": "Event pages with live streaming" },
+                  { "id": "prd_gooto", "title": "GooTo.live", "description": "Free invitation pages, plus live streaming" },
                   { "id": "prd_qebill", "title": "QE Bill", "description": "Free GST billing and quotations" },
                   { "id": "prd_mypghub", "title": "My Pg Hub", "description": "PG and hostel management" },
                   { "id": "prd_rollcast", "title": "RollCast", "description": "Thermal receipt printing from any app" }

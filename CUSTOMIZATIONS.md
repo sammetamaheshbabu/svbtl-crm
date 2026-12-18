@@ -1200,6 +1200,11 @@ deployment recreates these in the UI.
     **More info** gains a **Free invitation** row at the top, taking that list to the 10-row
     maximum. Every path still resolves to exactly one automation, verified at 122 messages × 4
     tag states.
+  - **Main menu row reworded (2026-12-19).** The GooTo.live row in `Categorise 1` said "Event
+    pages with live streaming", which undersold the thing most people ask for. It now reads
+    "Free invitation pages, plus live streaming", in both the new-contact and returning-contact
+    branches of the list. Row ids, titles and ordering are untouched, so every tap routes exactly
+    as before.
   - **AI reply assistant — drafted, not configured.** `ai_configs` is still empty. The system
     prompt for the free-invitation flow is in
     [docs/ai-assistant-prompt.md](docs/ai-assistant-prompt.md), with the preconditions: a BYO API
