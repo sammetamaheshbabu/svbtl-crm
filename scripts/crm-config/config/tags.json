@@ -1,0 +1,13 @@
+{
+  "_comment": "Tags the GooTo.live and QE Bill branches need. Colours follow the convention already in use: New = #10b981, Follow-up = #f59e0b, Done = #3b82f6. GooTo Agency / GooTo Family mirror Studio Owner (#8b5cf6) / Studio Customer (#f59e0b) — the business buyer and the end customer.",
+  "tags": [
+    { "name": "New GooTo", "color": "#10b981" },
+    { "name": "Follow-up GooTo", "color": "#f59e0b" },
+    { "name": "Done GooTo", "color": "#3b82f6" },
+    { "name": "New QE Bill", "color": "#10b981" },
+    { "name": "Follow-up QE Bill", "color": "#f59e0b" },
+    { "name": "Done QE Bill", "color": "#3b82f6" },
+    { "name": "GooTo Agency", "color": "#8b5cf6" },
+    { "name": "GooTo Family", "color": "#f59e0b" }
+  ]
+}

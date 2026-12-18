@@ -1,0 +1,237 @@
+{
+  "_comment": "QE Bill branch. Facts from D:/projects/QE Bill README.md, docs/01-product-requirements.md and docs/12-gst-calculation-rules.md. Confirmed 2026-12-18: sign-up works (custom SMTP fixed) so replies send people straight to register; it stays free with no paid tier; there is no QE Bill support address, so support runs through this WhatsApp number. Link is qebill.svbtechlabs.com only — the svbtechlabs.com/products/qe-bill page is not deployed yet.",
+  "automations": [
+    {
+      "name": "QE Bill · Welcome",
+      "description": "Entry point for billing, invoicing and quotation enquiries.",
+      "trigger": {
+        "match_type": "word",
+        "priority": "low",
+        "keywords": [
+          "qe bill",
+          "qebill",
+          "billing software",
+          "billing app",
+          "gst billing",
+          "invoice software",
+          "invoicing software",
+          "invoice app",
+          "gst invoice",
+          "tax invoice",
+          "quotation",
+          "quotations",
+          "quotation software",
+          "proforma invoice",
+          "delivery challan",
+          "purchase bill",
+          "bill book"
+        ]
+      },
+      "silence_if": ["cctv", "photography", "photoshoot", "marketing"],
+      "add_tags": ["New QE Bill"],
+      "send": {
+        "body": "QE Bill — free billing software for Indian businesses 🧾\n\nQuotations, GST and non-GST invoices, proforma invoices, delivery challans and purchase bills, with a real drag-and-drop designer and professional PDFs that carry no advertising.\n\nFree to sign up and use — no card, no subscription.\nhttps://qebill.svbtechlabs.com\n\nPick a question below, or just type your own.",
+        "button_label": "Choose a topic",
+        "sections": [
+          {
+            "title": "QE Bill",
+            "rows": [
+              { "id": "qb_what", "title": "What is QE Bill", "description": "Free billing software for Indian businesses" },
+              { "id": "qb_free", "title": "Is it really free", "description": "How QE Bill is funded, and what it costs you" },
+              { "id": "qb_docs", "title": "Documents I can make", "description": "Quotations, invoices, challans, purchase bills" },
+              { "id": "qb_design", "title": "Design my own invoice", "description": "The drag-and-drop document designer" },
+              { "id": "qb_gst", "title": "GST calculations", "description": "CGST, SGST, IGST and gap-free numbering" },
+              { "id": "qb_share", "title": "Share on WhatsApp", "description": "Send a PDF or a secure link to your customer" },
+              { "id": "qb_devices", "title": "Phone and computer", "description": "Bill at the counter, reconcile on a laptop" },
+              { "id": "qb_start", "title": "How do I start", "description": "Signing up and raising your first invoice" },
+              { "id": "qb_safe", "title": "Is my data safe", "description": "Isolation, immutable documents, share links" },
+              { "id": "qb_call", "title": "Arrange a Call Back", "description": "Our team will call you" }
+            ]
+          }
+        ]
+      }
+    },
+
+    {
+      "name": "QE Bill · More info",
+      "description": "Re-sends the QE Bill topic list.",
+      "trigger": { "match_type": "exact", "priority": "normal", "keywords": ["More QE Bill info"] },
+      "send": {
+        "body": "QE Bill — pick a question below, or just type your own. 🧾\n\nOur team will reply either way.",
+        "button_label": "Choose a topic",
+        "sections": [
+          {
+            "title": "QE Bill",
+            "rows": [
+              { "id": "qb_what", "title": "What is QE Bill", "description": "Free billing software for Indian businesses" },
+              { "id": "qb_free", "title": "Is it really free", "description": "How QE Bill is funded, and what it costs you" },
+              { "id": "qb_docs", "title": "Documents I can make", "description": "Quotations, invoices, challans, purchase bills" },
+              { "id": "qb_design", "title": "Design my own invoice", "description": "The drag-and-drop document designer" },
+              { "id": "qb_gst", "title": "GST calculations", "description": "CGST, SGST, IGST and gap-free numbering" },
+              { "id": "qb_share", "title": "Share on WhatsApp", "description": "Send a PDF or a secure link to your customer" },
+              { "id": "qb_devices", "title": "Phone and computer", "description": "Bill at the counter, reconcile on a laptop" },
+              { "id": "qb_start", "title": "How do I start", "description": "Signing up and raising your first invoice" },
+              { "id": "qb_safe", "title": "Is my data safe", "description": "Isolation, immutable documents, share links" },
+              { "id": "qb_call", "title": "Arrange a Call Back", "description": "Our team will call you" }
+            ]
+          }
+        ]
+      }
+    },
+
+    {
+      "name": "QE Bill · What is QE Bill",
+      "trigger": {
+        "match_type": "word",
+        "priority": "normal",
+        "keywords": ["what is qe bill", "what is qebill", "what does qe bill do"]
+      },
+      "add_tags": ["New QE Bill"],
+      "send": {
+        "body": "QE Bill is free billing software for India's micro and small businesses. 🧾\n\nIt makes the documents you actually send — quotations, GST tax invoices, bills of supply, proforma invoices, delivery challans and purchase bills — from one engine, with correct GST, gap-free numbering and professional PDFs.\n\nWhat makes it different is the designer. Most billing apps give you six fixed templates and charge for the rest; QE Bill gives you a real drag-and-drop designer, free.\n\nhttps://qebill.svbtechlabs.com",
+        "buttons": [
+          { "id": "qebill_callback", "title": "Arrange a Call Back" },
+          { "id": "qebill_more", "title": "More QE Bill info" }
+        ]
+      }
+    },
+
+    {
+      "name": "QE Bill · Is it really free",
+      "trigger": {
+        "match_type": "word",
+        "priority": "normal",
+        "keywords": ["is it really free", "really free", "what's the catch", "whats the catch", "is qe bill free", "qe bill price", "qe bill cost", "free billing"]
+      },
+      "silence_if": ["cctv"],
+      "add_tags": ["New QE Bill"],
+      "send": {
+        "body": "Yes — genuinely free. 🙂\n\nNo card, no subscription, and no trial that runs out. QE Bill is funded by adverts shown inside the app while you work.\n\nThe important part: adverts never touch a document. The PDF you send your customer carries no QE Bill branding and no advertising at all — and that rule is enforced in the code itself, not left to good intentions.\n\nhttps://qebill.svbtechlabs.com",
+        "buttons": [
+          { "id": "qebill_callback", "title": "Arrange a Call Back" },
+          { "id": "qebill_more", "title": "More QE Bill info" }
+        ]
+      }
+    },
+
+    {
+      "name": "QE Bill · Documents",
+      "trigger": {
+        "match_type": "word",
+        "priority": "normal",
+        "keywords": ["documents i can make", "which documents", "what documents", "bill of supply", "bills of supply"]
+      },
+      "add_tags": ["New QE Bill"],
+      "send": {
+        "body": "One engine makes every document you send: 🧾\n\n• Quotations\n• GST tax invoices\n• Bills of supply, for non-GST sales\n• Proforma invoices\n• Delivery challans\n• Purchase bills, to record what you buy\n\nA quotation becomes an invoice without retyping it, and every document type keeps its own numbering sequence for each financial year.",
+        "buttons": [
+          { "id": "qebill_callback", "title": "Arrange a Call Back" },
+          { "id": "qebill_more", "title": "More QE Bill info" }
+        ]
+      }
+    },
+
+    {
+      "name": "QE Bill · Designer",
+      "trigger": {
+        "match_type": "word",
+        "priority": "normal",
+        "keywords": ["design my own invoice", "invoice design", "invoice template", "invoice templates", "custom invoice", "change my invoice format", "own letterhead"]
+      },
+      "add_tags": ["New QE Bill"],
+      "send": {
+        "body": "This is the part most billing apps charge for. 🎨\n\nQE Bill gives you a visual drag-and-drop designer: move your logo, rename the columns, add your own, place your signature, and save it as your design. Nine built-in designs give you a starting point, laid out on a 12-column grid.\n\nAn issued document pins the design it was made with, so changing your template later never alters an invoice already with a customer.",
+        "buttons": [
+          { "id": "qebill_callback", "title": "Arrange a Call Back" },
+          { "id": "qebill_more", "title": "More QE Bill info" }
+        ]
+      }
+    },
+
+    {
+      "name": "QE Bill · GST calculations",
+      "trigger": {
+        "match_type": "word",
+        "priority": "normal",
+        "keywords": ["gst calculations", "gst calculation", "cgst", "sgst", "igst", "place of supply", "invoice numbering", "gstin"]
+      },
+      "add_tags": ["New QE Bill"],
+      "send": {
+        "body": "GST is calculated the way the rules require. 🧮\n\nCGST and SGST, or IGST, follow the place of supply. Discounts are apportioned to the paisa, the amount in words uses Indian numbering (lakh, crore), and every figure is held in whole paise so rounding never drifts.\n\nNumbering is gap-free: one sequence per document type and financial year, allocated under a lock, so a busy counter never produces a duplicate or a gap.\n\nTo be straight with you: QE Bill implements the published GST rules and invoice particulars, but it is not certified GST software, and place of supply for services is left to you rather than guessed at.",
+        "buttons": [
+          { "id": "qebill_callback", "title": "Arrange a Call Back" },
+          { "id": "qebill_more", "title": "More QE Bill info" }
+        ]
+      }
+    },
+
+    {
+      "name": "QE Bill · Sharing",
+      "trigger": {
+        "match_type": "word",
+        "priority": "normal",
+        "keywords": ["share on whatsapp", "send invoice on whatsapp", "share invoice", "send the bill", "invoice pdf", "share link"]
+      },
+      "add_tags": ["New QE Bill"],
+      "send": {
+        "body": "Send it however your customer prefers. 📤\n\nDownload a professional PDF — no app branding, no adverts — and send it on WhatsApp, or share a secure link the customer opens in any browser.\n\nA shared link can be accepted or declined by the customer, and you can give it an expiry or revoke it at any time.",
+        "buttons": [
+          { "id": "qebill_callback", "title": "Arrange a Call Back" },
+          { "id": "qebill_more", "title": "More QE Bill info" }
+        ]
+      }
+    },
+
+    {
+      "name": "QE Bill · Phone and computer",
+      "trigger": {
+        "match_type": "word",
+        "priority": "normal",
+        "keywords": ["phone and computer", "mobile app for billing", "does it work on mobile", "billing on phone", "is there an app"]
+      },
+      "add_tags": ["New QE Bill"],
+      "send": {
+        "body": "Both, on the same free account. 📱💻\n\nBill from the counter on your phone and reconcile on a laptop in the evening — it is the same data either way.\n\nQE Bill installs on a phone as an app (a PWA), so it sits on the home screen without going through an app store.",
+        "buttons": [
+          { "id": "qebill_callback", "title": "Arrange a Call Back" },
+          { "id": "qebill_more", "title": "More QE Bill info" }
+        ]
+      }
+    },
+
+    {
+      "name": "QE Bill · How do I start",
+      "trigger": {
+        "match_type": "word",
+        "priority": "normal",
+        "keywords": ["how do i start", "how to start billing", "qe bill sign up", "qe bill signup", "qe bill register", "create account"]
+      },
+      "silence_if": ["cctv", "photo", "marketing", "gooto", "streaming"],
+      "add_tags": ["New QE Bill"],
+      "send": {
+        "body": "You can start right now — it is free and there is no card. 🧾\n\n1. Go to https://qebill.svbtechlabs.com and sign up\n2. Enter your business details once — name, address, and GSTIN if you are registered\n3. Add a customer, then raise your first quotation or invoice\n4. Download the PDF, or share a secure link\n\nIf you get stuck at any step, just reply here and our team will walk you through it.",
+        "buttons": [
+          { "id": "qebill_callback", "title": "Arrange a Call Back" },
+          { "id": "qebill_more", "title": "More QE Bill info" }
+        ]
+      }
+    },
+
+    {
+      "name": "QE Bill · Is my data safe",
+      "trigger": {
+        "match_type": "word",
+        "priority": "normal",
+        "keywords": ["is my data safe", "data safe", "data security", "is my data private", "who can see my invoices"]
+      },
+      "add_tags": ["New QE Bill"],
+      "send": {
+        "body": "Yes. 🔒\n\nEvery business's data is isolated at the database level with forced row-level security, so one account can never read another's documents. That is enforced by the database itself, not by the app.\n\nAn issued document freezes its own snapshot, so your history cannot be rewritten by a later price or template change. Share links expire and can be revoked.\n\nYour documents stay yours — and the adverts that fund QE Bill never appear on them.",
+        "buttons": [
+          { "id": "qebill_callback", "title": "Arrange a Call Back" },
+          { "id": "qebill_more", "title": "More QE Bill info" }
+        ]
+      }
+    }
+  ]
+}

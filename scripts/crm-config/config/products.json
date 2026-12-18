@@ -1,0 +1,223 @@
+{
+  "_comment": "The remaining menu rows. My Pg Hub and RollCast are new. EduSMS Interest, App Development Interest, AioT Interest and More Options already exist but were one-line replies reachable only by an exact button tap — they are menu rows now, so they get real keywords and real answers. Categorise 2 ('Other') is retired in config/menu.json instead, so the old Other button keeps working until the new greeting replaces it. Welcome-style entries sit at 'low' so a more specific automation always wins.",
+  "automations": [
+    {
+      "name": "My Pg Hub · Enquiry",
+      "description": "PG and hostel management software.",
+      "trigger": {
+        "match_type": "word",
+        "priority": "low",
+        "keywords": [
+          "my pg hub",
+          "mypghub",
+          "pg hub",
+          "pg management",
+          "pg software",
+          "hostel management",
+          "hostel software",
+          "pg owner",
+          "rent collection",
+          "manage my pg",
+          "manage my hostel"
+        ]
+      },
+      "add_tags": [
+        "New SVBTL"
+      ],
+      "send": {
+        "body": "My Pg Hub — PG and hostel management, simplified. 🏠\n\nRooms, beds, occupancy and vacancies in real time; bookings and tenant moves; rent and dues with automated WhatsApp reminders; and an owner dashboard covering income and occupancy across several properties.\n\nNew tenants scan your PG's QR code to apply for a bed, and you approve it in the app.\n\nWeb platform: https://www.mypghub.com\nAndroid app: https://play.google.com/store/apps/details?id=com.mypghub.app\n\nOur team will contact you shortly.",
+        "buttons": [
+          {
+            "id": "mypghub_callback",
+            "title": "Arrange a Call Back"
+          },
+          {
+            "id": "mypghub_demo",
+            "title": "Arrange a Live Demo"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RollCast · Enquiry",
+      "description": "Thermal receipt printing from any Android app.",
+      "trigger": {
+        "match_type": "word",
+        "priority": "low",
+        "keywords": [
+          "rollcast",
+          "roll cast",
+          "thermal printer",
+          "thermal printing",
+          "receipt printer",
+          "receipt printing",
+          "bluetooth printer",
+          "print receipt",
+          "print bills",
+          "58mm",
+          "80mm",
+          "esc/pos"
+        ]
+      },
+      "add_tags": [
+        "New SVBTL"
+      ],
+      "send": {
+        "body": "RollCast — thermal receipt printing from any app. 🧾\n\nIt turns an Android phone into a bridge to 58 mm and 80 mm ESC/POS receipt printers, over Bluetooth, USB or the network. Print from Chrome, the share sheet, or any Android app.\n\nIt can also share that printer on your Wi-Fi, so a laptop, phone or iPad prints through the phone — including AirPrint from an iPhone, with no driver to install. Nothing leaves your device.\n\nFree on Google Play:\nhttps://play.google.com/store/apps/details?id=com.rollcast.app",
+        "buttons": [
+          {
+            "id": "rollcast_callback",
+            "title": "Arrange a Call Back"
+          },
+          {
+            "id": "rollcast_demo",
+            "title": "Arrange a Live Demo"
+          }
+        ]
+      }
+    },
+    {
+      "name": "EduSMS Interest",
+      "description": "AI-powered school ERP. Menu row + typed keywords.",
+      "trigger": {
+        "match_type": "word",
+        "priority": "low",
+        "keywords": [
+          "edusms",
+          "edusms.ai",
+          "school erp",
+          "school software",
+          "school management",
+          "college management",
+          "student management",
+          "attendance software",
+          "fee management"
+        ]
+      },
+      "add_tags": [
+        "New EduSMS"
+      ],
+      "send": {
+        "body": "EduSMS.ai — an AI-powered school ERP. 📚\n\nIt brings admissions, students, staff, attendance, fees, examinations and parent communication into one system, so a school stops running on separate registers and spreadsheets.\n\nhttps://edusms.ai\n\nTell us roughly how many students you have and our team will show you the parts that matter most to you.",
+        "buttons": [
+          {
+            "id": "edusms_callback",
+            "title": "Arrange a Call Back"
+          },
+          {
+            "id": "edusms_demo",
+            "title": "Arrange a Live Demo"
+          }
+        ]
+      }
+    },
+    {
+      "name": "App Development Interest",
+      "description": "Custom websites, mobile apps and software. Menu row + typed keywords.",
+      "trigger": {
+        "match_type": "word",
+        "priority": "low",
+        "keywords": [
+          "app development",
+          "app & web development",
+          "web development",
+          "mobile app",
+          "android app",
+          "ios app",
+          "build an app",
+          "develop an app",
+          "need a website",
+          "build a website",
+          "want a website",
+          "custom software",
+          "web application"
+        ]
+      },
+      "silence_if": [
+        "studio",
+        "photograph",
+        "cctv",
+        "gooto",
+        "pg ",
+        "hostel"
+      ],
+      "add_tags": [
+        "New SVBTL"
+      ],
+      "send": {
+        "body": "We build websites, mobile apps and custom software. 💻\n\nThat ranges from a business website to a full product — the SaaS platforms on our own site (EduSMS.ai, My Pg Hub, GooTo.live, QE Bill) were all built by this team, so you can see the standard of work before you commit.\n\nhttps://www.svbtechlabs.com/services\n\nTell us briefly what you have in mind and our team will come back with an approach and a quote.",
+        "buttons": [
+          {
+            "id": "appdev_callback",
+            "title": "Arrange a Call Back"
+          },
+          {
+            "id": "appdev_demo",
+            "title": "Arrange a Live Demo"
+          }
+        ]
+      }
+    },
+    {
+      "name": "AioT Interest",
+      "description": "AIoT enquiries. Points at SmartNest, which is where AIoT actually lands.",
+      "trigger": {
+        "match_type": "word",
+        "priority": "low",
+        "keywords": [
+          "aiot",
+          "ai iot",
+          "iot",
+          "smart home",
+          "smart office",
+          "automation system",
+          "sensors"
+        ]
+      },
+      "add_tags": [
+        "New AioT"
+      ],
+      "send": {
+        "body": "Our AIoT work runs under SmartNest. 📹\n\nToday that mainly means CCTV and security systems for homes and businesses — installation, AMC and maintenance, remote viewing on your phone, and repairs or upgrades to an existing system. We also take on industrial monitoring work, such as machine health sensing.\n\nhttps://www.svbtechlabs.com/smartnest\n\nTell us what you need and our team will contact you shortly. Site surveys are free.",
+        "buttons": [
+          {
+            "id": "aiot_callback",
+            "title": "Arrange a Call Back"
+          },
+          {
+            "id": "aiot_cctv",
+            "title": "More CCTV questions"
+          }
+        ]
+      }
+    },
+    {
+      "name": "More Options",
+      "description": "The menu's 'Something else' row. Was a dead end; now names what else we do.",
+      "trigger": {
+        "match_type": "exact",
+        "priority": "normal",
+        "keywords": [
+          "More Options",
+          "Something else"
+        ]
+      },
+      "add_tags": [
+        "New SVBTL"
+      ],
+      "send": {
+        "body": "Of course — here is what else we do. 👋\n\n• Pocket CRM — all your CRMs in one inbox\n• Luvvone — private messaging, in beta\n• Websites for photography studios\n• Machine health monitoring for industry\n• Custom software, websites and mobile apps\n\nhttps://www.svbtechlabs.com\n\nTell us in a line what you are looking for and our team will reply — or tap below and we will call you.",
+        "buttons": [
+          {
+            "id": "more_callback",
+            "title": "Arrange a Call Back"
+          },
+          {
+            "id": "more_demo",
+            "title": "Arrange a Live Demo"
+          }
+        ]
+      }
+    }
+  ]
+}

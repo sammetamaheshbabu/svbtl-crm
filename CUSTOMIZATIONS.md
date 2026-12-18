@@ -14,7 +14,7 @@ records **every change we made on top of upstream, how it works and why**, so th
 | Live site | `https://crm.svbtechlabs.com` — every push to `main` deploys on Vercel |
 | Supabase project | `yiheffhkyinnwhqahhdl` (production) |
 | Upstream merged up to | `34bce1a` (synced 2026-10-24; original fork point `27c6bdf`) |
-| Our divergence | 59 commits, 147 files (64 new, 83 changed) + this document |
+| Our divergence | 59 commits, 147 files (64 new, 83 changed) + this document + `scripts/crm-config/` |
 | Last reviewed | 2026-11-02, at `main` = `27f35d8` |
 
 > **Scope.** This file documents **code** changes (tracked in git), the **database migrations**
@@ -65,6 +65,7 @@ records **every change we made on top of upstream, how it works and why**, so th
 | T | Callback reminders | "Callbacks" on a customer and in the sidebar; alert when one falls due | 2026-11-01 | 906 | Low |
 | U | Error boundaries and 404 | A broken screen shows "Something went wrong" + Try again; a bad URL gets a real page | 2026-11-01 | — | Low |
 | V | Realtime topic audit | — (no behaviour change; comments + this note) | 2026-11-01 | — | Low |
+| W | CRM config tooling | — (backup, simulator and dry-run apply scripts for the live automations) | 2026-12-18 | — | Low |
 
 ## Who can do what
 
@@ -1114,7 +1115,11 @@ deployment recreates these in the UI.
     - **"Marketing · Industries"** and **"Marketing · Results & cost"** (Normal): the website's FAQ
       answers for typed questions. Results & cost says we don't promise fixed leads or a fixed cost per
       lead; no prices are quoted, because the website lists none.
-  - **Tooling:** the setup was generated and checked with scripts kept outside the repo:
+  - **Tooling:** since 2026-12-18 this lives in the repo at
+    [`scripts/crm-config/`](scripts/crm-config/README.md) — backup, an offline simulator that
+    replays every typed message and menu tap against the engine's real matching rules, and
+    dry-run-by-default apply scripts. The earlier generation below was kept outside the repo and
+    is no longer on any machine:
     - plan files for studio, SmartNest and marketing;
     - simulators that replay sample messages and every button / row tap, under four tag states and
       against the stored live rows;
@@ -1124,9 +1129,55 @@ deployment recreates these in the UI.
     `automations-backup-2026-10-29T17-27-47-530Z.json` (before SmartNest) and
     `automations-backup-2026-10-31T18-34-07-852Z.json` (before marketing). To rebuild by hand, follow
     the list above.
-  - **Not covered yet:** "Tag added" → "Assign conversation" routing for studio leads, and a Pocket
-    CRM reply (it currently gets the greeting menu).
-- **Tags** — 26:
+  - **Main menu rebuilt, GooTo.live and QE Bill added, 2026-12-18.** Built and applied from
+    `scripts/crm-config/config/*.json`; every change was simulated first (see Tooling below).
+    - **Greeting — "Categorise 1"** (Lowest) now sends **one list of 10 rows** instead of three
+      buttons, in three sections: *Services* — Studio Photography, SmartNest CCTV, Digital
+      Marketing, App & Web Development; *Products* — EduSMS.ai, GooTo.live, QE Bill, My Pg Hub,
+      RollCast; *Anything else* — Something else. Button label "View options". A contact with any
+      tag now gets "Welcome back!" **and the same list**, rather than being asked to wait.
+      Keywords widened from 5 to 16 (hai, hlo, helo, namaskaram, vanakkam, good morning/afternoon/
+      evening, menu, options …). Each row title is the first keyword of the automation behind it,
+      so renaming a row means renaming that keyword.
+      **Why:** the old menu was built on 2026-10-24 and never updated, so SmartNest (10-29) and
+      Marketing (10-31) were unreachable from it — 37 of 58 automations could only be found by
+      typing the right word, and "More Options" was a dead end.
+    - **"Categorise 2"** (the "Other" button) is **deactivated** — the new menu has no Other.
+    - **GooTo.live — 12 automations.** "GooTo · Welcome" (Normal) splits the two audiences with
+      buttons *I'm an agency* / *It's my event* / *More GooTo info*: agencies get the platform
+      pitch and the tag **GooTo Agency**; families are told the agency brings the cameras, are
+      asked for city and date, and get **GooTo Family** for referral to an agency. "GooTo · More
+      info" sends a 9-row topic list, each row answered by its own automation (what it is, getting
+      started, plans and pricing, event page and themes, sessions, streaming software, how guests
+      watch, private events, call back). Wording follows GooTo's own FAQ file. **No prices are
+      quoted** (plans are shared directly) and **no GooTo email or phone is given out** — every
+      reply ends with Arrange a Call Back. Links point at `gooto.live` only, because
+      `svbtechlabs.com/products/gooto-live` is written but not yet deployed.
+    - **Studio · Wedding Photography** and **Studio · Photography enquiry** are now **silent on
+      live stream / livestream / live streaming / webcast / gooto**. Before this, "wedding live
+      stream" reached Studio and GooTo never saw it. Note the mechanism: silence conditions only
+      work *within* a priority tier, because the engine filters by tier before executing — which
+      is why GooTo · Welcome sits at Normal, alongside Studio, rather than Low.
+    - **QE Bill — 11 automations.** "QE Bill · Welcome" (**Low**, like the SmartNest and Marketing
+      welcomes) opens a 10-row list: what it is, is it really free, documents, the designer, GST
+      calculations, sharing, phone and computer, how to start, data safety, call back. It is
+      silent on cctv / photography / photoshoot / marketing, so "quotation for cctv" still reaches
+      SmartNest. Confirmed 2026-12-18: sign-up works, so replies send people to
+      `qebill.svbtechlabs.com` to register; it stays free with no paid tier; and there is no QE
+      Bill support address, so support runs through this WhatsApp number. The GST reply states
+      plainly that QE Bill is not certified GST software and that place of supply for services is
+      left to the user.
+    - **My Pg Hub · Enquiry** and **RollCast · Enquiry** (both Low, new) — the two remaining menu
+      rows. Both tag **New SVBTL** and offer Call Back / Live Demo.
+    - **EduSMS Interest, App Development Interest, AioT Interest, More Options** were one-line
+      replies reachable only by an exact button tap. They are menu rows now, so each got real
+      keywords and a real answer. AioT points at SmartNest, which is where AIoT enquiries actually
+      land. "More Options" is no longer a dead end: it names Pocket CRM, Luvvone, studio websites
+      and machine health monitoring, and offers a call back.
+  - **Not covered yet:** "Tag added" → "Assign conversation" routing for studio leads; a Pocket
+    CRM reply of its own (it is named in "More Options" but has no branch); Telugu versions of the
+    GooTo and QE Bill replies; and automations for Luvvone, Grupdo and Machine Health Monitor.
+- **Tags** — 34:
   - 15 department / stage tags (New / Follow-up / Done × Studio, AIoT, SVBTL, EduSMS, plus Our Team,
     Arrange a Call Back, Arrange a Live Demo);
   - **Studio Customer** (books photoshoots) and **Studio Owner** (wants a website for their studio),
@@ -1138,6 +1189,12 @@ deployment recreates these in the UI.
     **DM WhatsApp & RCS**, **DM Ads**, **DM SEO**, **DM Social & Video**, **DM Offline**, added
     2026-10-31. The automations set New Marketing and the interest tag; Follow-up and Done are for
     agents to move by hand.
+  - **New / Follow-up / Done GooTo** and **New / Follow-up / Done QE Bill** (two new departments),
+    plus **GooTo Agency** (a streaming agency, the paying customer) and **GooTo Family** (planning
+    their own event; referred on to an agency), added 2026-12-18 with
+    `scripts/crm-config/apply-tags.mjs`. GooTo Agency / GooTo Family mirror Studio Owner / Studio
+    Customer. **The automations that set them are not built yet** — see
+    [docs/first-message-rebuild-plan.md](docs/first-message-rebuild-plan.md).
 - **Message templates** — Utility templates approved by Meta (`inquiry_received`,
   `callback_scheduled`, `demo_confirmation`, `booking_confirmation`, `appointment_reminder`), Meta's
   sample `hello_world`, and the **Marketing** templates `studio_website_intro_v1` (en) /

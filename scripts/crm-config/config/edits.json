@@ -1,0 +1,13 @@
+{
+  "_comment": "Silence words added to automations that already exist, so a more specific branch can answer instead. Same mechanism as the 2026-10-31 narrowing: the automation still matches, but does nothing, leaving the field to the other one. Studio's wedding keywords currently swallow 'wedding live stream' — these five words hand those messages to GooTo.",
+  "silence": [
+    {
+      "automation": "Studio · Wedding Photography",
+      "words": ["live stream", "livestream", "live streaming", "webcast", "gooto"]
+    },
+    {
+      "automation": "Studio · Photography enquiry",
+      "words": ["live stream", "livestream", "live streaming", "webcast", "gooto"]
+    }
+  ]
+}
